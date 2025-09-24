@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Variables.Modelos
+namespace Registros.Modelos
 {
-    internal class Producto
+    public class Producto
     {
         public string Codigo { get; set; }
         public string Nombre { get; set; }

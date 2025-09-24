@@ -1,18 +1,30 @@
-﻿using Variables.Modelos;
+﻿
 
+using System;
+using Registros.Modelos;
 
-namespace Variables.Dao
+namespace Registros.Dao
 {
-    internal class ProductoDao
+    public class ProductoDao
     {
-        private ProductoDao[] carrito = new Producto[10];
-            private int pos = 0;
+        //ok
+        private static int TAM = 5;
+        private int TAMAÑO = 10;
+        private Producto[] carrito = new Producto[10];
+        private int pos = 0;
 
-        public ProductoDao() { }
-
-        public void Agregar(ProductoDao prod)
+        public void Agregar(Producto prod)
         {
-            carrito[pos++] = prod;
+            if (pos < TAMAÑO)
+            {
+                carrito[pos++] = prod;
+            }
+            else Console.WriteLine("No se puede agregar mas productos");
+        }
+
+        public Producto[] VerCarrito()
+        {
+            return carrito;
         }
     }
 }

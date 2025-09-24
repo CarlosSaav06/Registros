@@ -7,39 +7,36 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Registros.Dao;
+using Registros.Modelos;
 
-namespace Variables
+namespace Registros
 {
     public partial class Form1 : Form
     {
-        String texto;
+        ProductoDao dao = new ProductoDao();
+
         public Form1()
         {
             InitializeComponent();
+            LlenarGrid();
         }
 
-        private void label1_Click(object sender, EventArgs e)
+        public void LlenarGrid()
         {
-
+          this.dgvRegistros.DataSource = dao.VerCarrito();
         }
 
-        private void btnAmbito_Click(object sender, EventArgs e)
+
+        private void btnRegistrar_Click(object sender, EventArgs e)
         {
-            String texto = tbVariable.Text;
-            lblTexto.Text = texto;
+            Producto prod = new Producto();
+            prod.Nombre = tbNombre.Text.ToUpper();
+            prod.Codigo = tbCodigo.Text.ToUpper();
+            prod.Precio = double.Parse(tbPrecio.Text);
+            prod.IVA = chkIVA.Checked;
+            dao.Agregar(prod);
+            LlenarGrid();
         }
-
-       private void tbVariable_TextChanged(object sender, EventArgs e)
-        {
-            texto = tbVariable.Text;
-            lblTexto.Text = texto;
-        }
-
-        private void label1_Click_1(object sender, EventArgs e)
-        {
-
-        }
-
-      
     }
 }
